@@ -1,0 +1,32 @@
+version: "3.8"
+services:
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./public:/var/www/html/public
+      - ./src:/var/www/html/src
+    container_name: jwt-auth-php
+    depends_on:
+      - redis
+    environment:
+      - REDIS_HOST=redis
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./public:/var/www/html/public
+      - ./src:/var/www/html/src
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    container_name: jwt-auth-nginx
+    depends_on:
+      - php
+
+  redis:
+    image: redis:alpine
+    container_name: jwt-auth-redis
+    ports:
+      - "6379:6379"

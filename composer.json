@@ -1,0 +1,21 @@
+{
+  "name": "vendor_name/jwt-auth-php",
+  "description": "jwt auth php",
+  "minimum-stability": "stable",
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "Xssadd",
+      "email": "oleg.sytko24@gmail.com"
+    }
+  ],
+  "require": {
+    "firebase/php-jwt": "v6.11",
+    "predis/predis" : "v3.2"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  }
+}
